@@ -1,5 +1,5 @@
-#BINARY SEARCH
-#Unfinished
+BINARY SEARCH
+Unfinished
 test = []
 
 test.append({
@@ -35,29 +35,30 @@ test.append({
 
 
 def locate_cards(cards, querry):
-    if not cards:
-        return -1
-
     low = 0
-    high = len(cards) - 1
+    high = len(cards)-1
+    position = (low + high)//2
 
     print("cards", cards, "querry", querry)
 
-    # Binary search on a list sorted in descending order.
-    while low <= high:
-        mid = (low + high) // 2
-        if cards[mid] == querry:
-            # find leftmost occurrence
-            while mid > 0 and cards[mid - 1] == querry:
-                mid -= 1
-            return mid
-        elif cards[mid] > querry:
-            # middle value is greater than query -> move right in descending list
-            low = mid + 1
-        else:
-            high = mid - 1
-
+    while low<=high:
+        if cards[position] == querry:
+            position = is_final(cards,querry,position)
+            print("position:", position)
+            return position
+        elif cards[position] > querry:
+            low = position + 1
+        else :
+            high = position - 1
+        position = (low + high)//2    
     return -1
+
+def is_final(cards,querry,position):
+    while position > 0:
+        if (cards[position-1] == querry)== True:
+            position-=1
+        else: break    
+    return position
     
 def test_case(test):
     case = 0
